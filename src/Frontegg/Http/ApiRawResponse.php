@@ -29,9 +29,9 @@ class ApiRawResponse
      *
      * @param string|array $headers        The headers as a raw string or array.
      * @param string       $body           The raw response body.
-     * @param int          $httpStatusCode The HTTP response code (if sending headers as parsed array).
+     * @param int|null     $httpStatusCode The HTTP response code (if sending headers as parsed array).
      */
-    public function __construct($headers, $body, $httpStatusCode = null)
+    public function __construct(string|array $headers, string $body, ?int $httpStatusCode = null)
     {
         if (is_numeric($httpStatusCode)) {
             $this->httpResponseCode = (int)$httpStatusCode;
